@@ -1,0 +1,146 @@
+{
+  "summary": {
+    "generatedAt": "2026-04-04 13:02:39",
+    "total": 17,
+    "pass": 17,
+    "fail": 0
+  },
+  "cases": [
+    {
+      "id": "WEB-001",
+      "name": "首页可访问",
+      "expected": "status=200",
+      "actual": "HTTP 200, contains=True",
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:3000/"
+    },
+    {
+      "id": "WEB-002",
+      "name": "演示页可访问",
+      "expected": "status=200",
+      "actual": "HTTP 200, contains=True",
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:3000/demo"
+    },
+    {
+      "id": "WEB-003",
+      "name": "社区页可访问",
+      "expected": "status=200",
+      "actual": "HTTP 200, contains=True",
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:3000/community"
+    },
+    {
+      "id": "WEB-004",
+      "name": "后台未登录拦截页可访问",
+      "expected": "status=200",
+      "actual": "HTTP 200, contains=True",
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:3000/admin/community"
+    },
+    {
+      "id": "API-001",
+      "name": "首页数据接口",
+      "expected": "heroTitle非空",
+      "actual": "heroTitle=校园交流与小程序演示平台",
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8080/api/site/home"
+    },
+    {
+      "id": "API-002",
+      "name": "视频列表接口",
+      "expected": "数组且>=1",
+      "actual": "count=2",
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8080/api/videos"
+    },
+    {
+      "id": "AUTH-001",
+      "name": "用户注册",
+      "expected": "返回role=USER",
+      "actual": "role=USER",
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8080/api/auth/register"
+    },
+    {
+      "id": "AUTH-002",
+      "name": "用户登录",
+      "expected": "token非空",
+      "actual": "tokenLen=157",
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8080/api/auth/login"
+    },
+    {
+      "id": "COM-001",
+      "name": "用户发帖",
+      "expected": "返回postId",
+      "actual": "postId=3",
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8080/api/community/posts"
+    },
+    {
+      "id": "SEC-001",
+      "name": "学生禁止访问后台视频接口",
+      "expected": "HTTP 403",
+      "actual": "HTTP 403",
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8080/api/admin/videos"
+    },
+    {
+      "id": "SEC-002",
+      "name": "学生禁止访问后台设置接口",
+      "expected": "HTTP 403",
+      "actual": "HTTP 403",
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8080/api/admin/settings"
+    },
+    {
+      "id": "AUTH-003",
+      "name": "管理员登录",
+      "expected": "role=ADMIN",
+      "actual": "role=ADMIN",
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8080/api/admin/login"
+    },
+    {
+      "id": "ADM-001",
+      "name": "管理员查看视频",
+      "expected": "HTTP200",
+      "actual": "count=2",
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8080/api/admin/videos"
+    },
+    {
+      "id": "ADM-002",
+      "name": "管理员查看设置",
+      "expected": "HTTP200",
+      "actual": "count=7",
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8080/api/admin/settings"
+    },
+    {
+      "id": "ADM-003",
+      "name": "管理员审核发布帖子",
+      "expected": "HTTP200",
+      "actual": "HTTP200",
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8080/api/admin/posts/3/status"
+    },
+    {
+      "id": "COM-002",
+      "name": "用户发表评论",
+      "expected": "HTTP200",
+      "actual": "HTTP200",
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8080/api/community/posts/3/comments"
+    },
+    {
+      "id": "ADM-004",
+      "name": "管理员删除评论",
+      "expected": "评论转为HIDDEN",
+      "actual": "commentId=3, moved=True",
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8080/api/admin/comments/3"
+    }
+  ]
+}

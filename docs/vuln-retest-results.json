@@ -1,0 +1,61 @@
+{
+  "summary": {
+    "generatedAt": "2026-04-04 13:20:43",
+    "checks": 8,
+    "pass": 8,
+    "warn": 0,
+    "fail": 0,
+    "findings": 0
+  },
+  "checks": [
+    {
+      "id": "C-01",
+      "name": "登录SQL注入绕过",
+      "result": "PASS blocked HTTP 400",
+      "evidence": "http://127.0.0.1:8080/api/auth/login"
+    },
+    {
+      "id": "C-02",
+      "name": "弱口令注册",
+      "result": "PASS blocked HTTP 400",
+      "evidence": "http://127.0.0.1:8080/api/auth/register"
+    },
+    {
+      "id": "C-03",
+      "name": "暴力破解防护",
+      "result": "PASS account locked after failures",
+      "evidence": "http://127.0.0.1:8080/api/auth/login"
+    },
+    {
+      "id": "C-04",
+      "name": "默认管理员口令探测",
+      "result": "PASS blocked HTTP 400",
+      "evidence": "http://127.0.0.1:8080/api/admin/login"
+    },
+    {
+      "id": "C-05",
+      "name": "管理员动态口令登录",
+      "result": "PASS",
+      "evidence": "generated-admin-password.txt"
+    },
+    {
+      "id": "C-06",
+      "name": "安全响应头检查",
+      "result": "PASS all critical headers present",
+      "evidence": "http://127.0.0.1:3000/"
+    },
+    {
+      "id": "C-07",
+      "name": "存储型XSS载荷处理",
+      "result": "PASS payload escaped",
+      "evidence": "http://127.0.0.1:8080/api/community/posts/2"
+    },
+    {
+      "id": "C-08",
+      "name": "学生越权后台接口",
+      "result": "PASS blocked HTTP 403",
+      "evidence": "http://127.0.0.1:8080/api/admin/settings"
+    }
+  ],
+  "findings": []
+}

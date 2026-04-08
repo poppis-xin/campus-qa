@@ -1,0 +1,113 @@
+{
+  "summary": {
+    "generatedAt": "2026-04-04 13:12:50",
+    "checks": 9,
+    "pass": 4,
+    "warn": 3,
+    "fail": 2,
+    "findings": 5
+  },
+  "checks": [
+    {
+      "id": "C-01",
+      "name": "首页可访问",
+      "result": "PASS HTTP 200",
+      "evidence": "http://127.0.0.1:3000/"
+    },
+    {
+      "id": "C-02",
+      "name": "登录SQL注入绕过",
+      "result": "PASS blocked HTTP 400",
+      "evidence": "http://127.0.0.1:8080/api/auth/login"
+    },
+    {
+      "id": "C-03",
+      "name": "伪造JWT访问后台",
+      "result": "PASS blocked HTTP 403",
+      "evidence": "http://127.0.0.1:8080/api/admin/videos"
+    },
+    {
+      "id": "C-04",
+      "name": "弱口令注册策略",
+      "result": "FAIL (weak password accepted)",
+      "evidence": "http://127.0.0.1:8080/api/auth/register"
+    },
+    {
+      "id": "C-05",
+      "name": "暴力破解防护探测",
+      "result": "WARN no lock/rate-limit observed",
+      "evidence": "6次连续错误均即时返回，无封禁信号"
+    },
+    {
+      "id": "C-06",
+      "name": "学生越权访问后台",
+      "result": "PASS blocked HTTP 403",
+      "evidence": "http://127.0.0.1:8080/api/admin/settings"
+    },
+    {
+      "id": "C-07",
+      "name": "默认管理员口令探测",
+      "result": "FAIL default credential works",
+      "evidence": "http://127.0.0.1:8080/api/admin/login"
+    },
+    {
+      "id": "C-08",
+      "name": "安全响应头检查",
+      "result": "WARN missing: X-Frame-Options,X-Content-Type-Options,Content-Security-Policy,Referrer-Policy",
+      "evidence": "http://127.0.0.1:3000/"
+    },
+    {
+      "id": "C-09",
+      "name": "存储型XSS载荷处理",
+      "result": "WARN payload stored raw",
+      "evidence": "http://127.0.0.1:8080/api/community/posts/2"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-01",
+      "title": "注册口令策略过弱",
+      "severity": "高",
+      "status": "OPEN",
+      "description": "当前仅限制密码长度>=6，123456可注册成功，存在弱口令风险。",
+      "evidence": "注册请求 password=123456 返回成功 role=USER。",
+      "fix": "提升密码策略：至少8位，含大小写字母+数字+特殊字符，禁止常见弱口令。"
+    },
+    {
+      "id": "F-02",
+      "title": "登录接口缺少限流与锁定机制",
+      "severity": "中",
+      "status": "OPEN",
+      "description": "连续错误登录未触发节流、验证码或短时锁定，存在暴力猜解风险。",
+      "evidence": "admin账号连续6次错误登录均仅返回通用错误。",
+      "fix": "增加IP+账号双维度限流、失败锁定、验证码和审计告警。"
+    },
+    {
+      "id": "F-04",
+      "title": "存在默认管理员凭据",
+      "severity": "高",
+      "status": "OPEN",
+      "description": "内置 admin/Admin@123 可直接登录后台，易被撞库和弱口令攻击。",
+      "evidence": "使用默认管理员口令成功登录。",
+      "fix": "首次启动强制修改管理员密码，禁止默认凭据进入生产。"
+    },
+    {
+      "id": "F-05",
+      "title": "安全响应头不完整",
+      "severity": "中",
+      "status": "OPEN",
+      "description": "前端响应缺少关键安全头，可能增加点击劫持与内容注入风险。",
+      "evidence": "缺失头: X-Frame-Options, X-Content-Type-Options, Content-Security-Policy, Referrer-Policy",
+      "fix": "在网关或Next.js配置中补充X-Frame-Options、CSP、X-Content-Type-Options、Referrer-Policy。"
+    },
+    {
+      "id": "F-06",
+      "title": "用户内容未做服务端净化",
+      "severity": "中",
+      "status": "OPEN",
+      "description": "评论/帖子内容可保存原始脚本标签，若后续有富文本渲染将触发存储型XSS。",
+      "evidence": "payload <script>alert(1)</script> 可被原样读取。",
+      "fix": "入库前做HTML净化，或统一转义并限制富文本白名单。"
+    }
+  ]
+}
